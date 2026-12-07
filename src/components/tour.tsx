@@ -433,7 +433,9 @@ export function Tour() {
   // Neuer Serverstart / Demo-Reset → Tour beginnt von vorne, als Anwenderin im Portal.
   useEffect(() => {
     if (!meta || meta.startId === s.startId) return;
-    setTour({ startId: meta.startId, schritt: 0, offen: true, minimiert: false, zurueck: false });
+    // Fensterzustand (minimiert/geschlossen) bleibt erhalten – nur der Fortschritt beginnt von vorne.
+    const ersterStart = !s.startId;
+    setTour({ startId: meta.startId, schritt: 0, zurueck: false, ...(ersterStart ? { offen: true, minimiert: false } : {}) });
     setRolle("anwender");
     setPerson(ERSTE);
     navigate("/portal");
