@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n api,web -c magenta,blue \"node --env-file=.env --watch-path=server --watch-path=shared server/index.ts\" \"vite\"",
+    "dev": "concurrently -k -n api,web -c magenta,blue \"node --watch-path=server --watch-path=shared server/index.ts\" \"vite\"",
     "build": "vite build",
-    "start": "vite build && node --env-file=.env server/index.ts",
+    "start": "vite build && node server/index.ts",
     "check": "tsc"
   },
   "devDependencies": {

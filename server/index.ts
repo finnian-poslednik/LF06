@@ -1,4 +1,5 @@
 // Service-Desk-API (Hono). Im Produktivbetrieb liefert sie auch die gebaute Oberfläche aus ./dist aus.
+import "./env.ts";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono, type Context } from "hono";
